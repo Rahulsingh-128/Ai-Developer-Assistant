@@ -1,0 +1,152 @@
+# 🤖 AI Developer Assistant
+
+A backend service that integrates AI capabilities into a developer workflow.
+
+This project allows users to:
+
+* Explain code
+* Fix errors
+* Interact with an AI assistant
+
+---
+
+## 🚀 Tech Stack
+
+* Backend: Node.js + Express + TypeScript
+* Database: PostgreSQL
+* ORM: Prisma
+* AI Integration: OpenAI API
+
+---
+
+## 🧠 Project Goal
+
+To build a **production-ready backend** that integrates AI into real-world use cases like:
+
+* Code explanation
+* Debugging support
+* Developer productivity tools
+
+---
+
+## 📁 Folder Structure
+
+```
+src/
+ ├── config/        # Prisma, env config
+ ├── controllers/   # Request handlers
+ ├── services/      # AI logic
+ ├── routes/        # API routes
+ ├── app.ts
+ └── server.ts
+```
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Install dependencies
+
+```
+npm install
+```
+
+---
+
+### 2. Setup environment variables
+
+Create `.env` file:
+
+```
+PORT=5000
+DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/ai_dev_assistant
+OPENAI_API_KEY=your_api_key
+```
+
+---
+
+### 3. Setup database
+
+```
+npx prisma migrate dev --name init
+```
+
+---
+
+### 4. Run server
+
+```
+npm run dev
+```
+
+---
+
+## 📡 API Endpoints
+
+### POST `/api/ai/chat`
+
+Request:
+
+```
+{
+  "prompt": "Explain JWT in simple terms"
+}
+```
+
+Response:
+
+```
+{
+  "response": "JWT is..."
+}
+```
+
+---
+
+## 🧱 Database Schema
+
+```
+model Chat {
+  id        String   @id @default(uuid())
+  prompt    String
+  response  String
+  createdAt DateTime @default(now())
+}
+```
+
+---
+
+## ⚠️ Important Rules (to avoid bad AI behavior)
+
+* Always send clear prompts to AI
+* Do not expose API keys in frontend
+* Handle API errors properly
+* Limit request size (to control cost)
+
+---
+
+## 🧭 Current Scope
+
+We are currently building:
+
+* [x] Basic AI chat endpoint
+* [x] Database storage
+* [ ] Error handling middleware
+* [ ] Rate limiting
+* [ ] Additional endpoints (explain-code, fix-error)
+* [ ] Frontend (React)
+
+---
+
+## 📌 Future Improvements
+
+* Streaming responses
+* Authentication
+* Chat history UI
+* Token usage optimization
+
+---
+
+## 👨‍💻 Author
+
+Rahul – Full Stack Developer
